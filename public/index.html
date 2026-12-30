@@ -677,8 +677,16 @@
             margin-bottom: 8px;
         }
 
-        /* Bounded Direct-Type Time Box (HH: 00-23, MM: 00-59) */
+        /* Bounded Direct-Type Time Box + Separate Scroll Picker Box */
+        .time-row {
+            display: flex;
+            align-items: stretch;
+            gap: 8px;
+            position: relative;
+        }
+
         .bounded-time-box {
+            flex: 1;
             display: grid;
             grid-template-columns: 1fr auto 1fr;
             align-items: center;
@@ -724,6 +732,94 @@
             font-size: 1.1rem;
             font-weight: 900;
             color: #f8fafc;
+        }
+
+        .time-picker-box {
+            width: 44px;
+            border-radius: 6px;
+            background: #0d1220;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.2s ease, border-color 0.2s ease;
+        }
+
+        .time-picker-box:hover,
+        .time-picker-box.active {
+            background: rgba(56, 189, 248, 0.18);
+            border-color: #38bdf8;
+        }
+
+        .scroll-picker-popover {
+            display: none;
+            position: absolute;
+            top: calc(100% + 8px);
+            left: 0;
+            right: 0;
+            z-index: 40;
+            background: #0c111d;
+            border: 1px solid rgba(56, 189, 248, 0.45);
+            border-radius: 8px;
+            padding: 10px;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.8);
+        }
+
+        .scroll-picker-popover.open {
+            display: block;
+        }
+
+        .scroll-picker-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .scroll-col-label {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #94a3b8;
+            text-align: center;
+            margin-bottom: 4px;
+        }
+
+        .scroll-wheel {
+            height: 148px;
+            overflow-y: auto;
+            border-radius: 6px;
+            background: #080c15;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            padding: 4px;
+            scrollbar-width: thin;
+            scrollbar-color: #38bdf8 #080c15;
+        }
+
+        .wheel-item {
+            width: 100%;
+            padding: 6px 0;
+            border: none;
+            border-radius: 4px;
+            background: transparent;
+            color: #cbd5e1;
+            font-size: 0.92rem;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+            cursor: pointer;
+            display: block;
+        }
+
+        .wheel-item:hover {
+            background: rgba(255, 255, 255, 0.08);
+            color: #ffffff;
+        }
+
+        .wheel-item.selected {
+            background: rgba(2, 132, 199, 0.4);
+            color: #ffffff;
+            border: 1px solid rgba(56, 189, 248, 0.6);
         }
 
         .field-input {
@@ -1043,23 +1139,61 @@
                     </label>
 
                     <div class="fields-grid">
-                        <!-- START TIME (Direct Type + Bounded 00-23 / 00-59, No Datalist Popup) -->
+                        <!-- START TIME -->
                         <div>
                             <label class="field-label" for="startHour">Start Time (WIB)</label>
-                            <div class="bounded-time-box">
-                                <input type="number" id="startHour" class="time-num-input" min="0" max="23" value="08" aria-label="Start Hour" autocomplete="off">
-                                <span class="time-colon">:</span>
-                                <input type="number" id="startMinute" class="time-num-input" min="0" max="59" value="00" aria-label="Start Minute" autocomplete="off">
+                            <div class="time-row">
+                                <div class="bounded-time-box">
+                                    <input type="number" id="startHour" class="time-num-input" min="0" max="23" value="08" aria-label="Start Hour" autocomplete="off">
+                                    <span class="time-colon">:</span>
+                                    <input type="number" id="startMinute" class="time-num-input" min="0" max="59" value="00" aria-label="Start Minute" autocomplete="off">
+                                </div>
+                                <button type="button" class="time-picker-box" id="startPickerBtn" onclick="toggleScrollPicker('start')" title="Scroll time picker" aria-label="Scroll start time picker">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="6 9 12 15 18 9"></polyline>
+                                    </svg>
+                                </button>
+                                <div class="scroll-picker-popover" id="startPickerPopover">
+                                    <div class="scroll-picker-columns">
+                                        <div>
+                                            <div class="scroll-col-label">Hour (00-23)</div>
+                                            <div class="scroll-wheel" id="startHourWheel"></div>
+                                        </div>
+                                        <div>
+                                            <div class="scroll-col-label">Min (00-59)</div>
+                                            <div class="scroll-wheel" id="startMinuteWheel"></div>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
 
-                        <!-- END TIME (Direct Type + Bounded 00-23 / 00-59, No Datalist Popup) -->
+                        <!-- END TIME -->
                         <div>
                             <label class="field-label" for="endHour">End Time (WIB)</label>
-                            <div class="bounded-time-box">
-                                <input type="number" id="endHour" class="time-num-input" min="0" max="23" value="12" aria-label="End Hour" autocomplete="off">
-                                <span class="time-colon">:</span>
-                                <input type="number" id="endMinute" class="time-num-input" min="0" max="59" value="00" aria-label="End Minute" autocomplete="off">
+                            <div class="time-row">
+                                <div class="bounded-time-box">
+                                    <input type="number" id="endHour" class="time-num-input" min="0" max="23" value="12" aria-label="End Hour" autocomplete="off">
+                                    <span class="time-colon">:</span>
+                                    <input type="number" id="endMinute" class="time-num-input" min="0" max="59" value="00" aria-label="End Minute" autocomplete="off">
+                                </div>
+                                <button type="button" class="time-picker-box" id="endPickerBtn" onclick="toggleScrollPicker('end')" title="Scroll time picker" aria-label="Scroll end time picker">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="6 9 12 15 18 9"></polyline>
+                                    </svg>
+                                </button>
+                                <div class="scroll-picker-popover" id="endPickerPopover">
+                                    <div class="scroll-picker-columns">
+                                        <div>
+                                            <div class="scroll-col-label">Hour (00-23)</div>
+                                            <div class="scroll-wheel" id="endHourWheel"></div>
+                                        </div>
+                                        <div>
+                                            <div class="scroll-col-label">Min (00-59)</div>
+                                            <div class="scroll-wheel" id="endMinuteWheel"></div>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -1128,7 +1262,7 @@
         const warningMessage = document.getElementById("warningMessage");
 
         // =====================================================
-        // BOUNDED TIME INPUTS (HH: 00-23, MM: 00-59)
+        // BOUNDED TIME INPUTS (HH: 00-23, MM: 00-59) + SCROLL WHEEL
         // =====================================================
         function clampSegment(rawVal, maxVal, fallback) {
             const num = parseInt(String(rawVal ?? "").replace(/[^\d-]/g, ""), 10);
@@ -1138,7 +1272,22 @@
             return num;
         }
 
-        function bindBoundedTimeField(id, maxVal, fallback) {
+        function syncWheelSelection(wheelId, valueStr) {
+            const wheel = document.getElementById(wheelId);
+            if (!wheel) return;
+            const items = wheel.querySelectorAll(".wheel-item");
+            let selectedBtn = null;
+            items.forEach(btn => {
+                const isMatch = btn.dataset.val === valueStr;
+                btn.classList.toggle("selected", isMatch);
+                if (isMatch) selectedBtn = btn;
+            });
+            if (selectedBtn) {
+                selectedBtn.scrollIntoView({ block: "nearest" });
+            }
+        }
+
+        function bindBoundedTimeField(id, maxVal, fallback, wheelId) {
             const el = document.getElementById(id);
 
             el.addEventListener("focus", () => {
@@ -1157,21 +1306,84 @@
                 } else if (num < 0) {
                     el.value = "00";
                 }
+                syncWheelSelection(wheelId, String(clampSegment(el.value, maxVal, fallback)).padStart(2, "0"));
             });
 
             el.addEventListener("blur", () => {
                 const clamped = clampSegment(el.value, maxVal, fallback);
-                el.value = String(clamped).padStart(2, "0");
+                const padded = String(clamped).padStart(2, "0");
+                el.value = padded;
+                syncWheelSelection(wheelId, padded);
+            });
+
+            el.addEventListener("wheel", (e) => {
+                e.preventDefault();
+                const current = clampSegment(el.value, maxVal, fallback);
+                const delta = e.deltaY < 0 ? 1 : -1;
+                const next = (current + delta + (maxVal + 1)) % (maxVal + 1);
+                const padded = String(next).padStart(2, "0");
+                el.value = padded;
+                syncWheelSelection(wheelId, padded);
+            }, { passive: false });
+        }
+
+        function buildScrollWheel(wheelId, maxVal, targetInputId) {
+            const wheel = document.getElementById(wheelId);
+            wheel.innerHTML = "";
+            for (let i = 0; i <= maxVal; i++) {
+                const val = String(i).padStart(2, "0");
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "wheel-item";
+                btn.dataset.val = val;
+                btn.textContent = val;
+                btn.addEventListener("click", () => {
+                    document.getElementById(targetInputId).value = val;
+                    syncWheelSelection(wheelId, val);
+                });
+                wheel.appendChild(btn);
+            }
+        }
+
+        function closeAllScrollPickers() {
+            ["start", "end"].forEach(prefix => {
+                document.getElementById(`${prefix}PickerPopover`).classList.remove("open");
+                document.getElementById(`${prefix}PickerBtn`).classList.remove("active");
             });
         }
 
+        function toggleScrollPicker(prefix) {
+            const popover = document.getElementById(`${prefix}PickerPopover`);
+            const btn = document.getElementById(`${prefix}PickerBtn`);
+            const willOpen = !popover.classList.contains("open");
+            closeAllScrollPickers();
+            if (willOpen) {
+                popover.classList.add("open");
+                btn.classList.add("active");
+                const hVal = String(clampSegment(document.getElementById(`${prefix}Hour`).value, 23, 0)).padStart(2, "0");
+                const mVal = String(clampSegment(document.getElementById(`${prefix}Minute`).value, 59, 0)).padStart(2, "0");
+                syncWheelSelection(`${prefix}HourWheel`, hVal);
+                syncWheelSelection(`${prefix}MinuteWheel`, mVal);
+            }
+        }
+
+        document.addEventListener("click", (e) => {
+            if (!e.target.closest(".time-row")) {
+                closeAllScrollPickers();
+            }
+        });
+
         function setBoundedTimeInputs(hourId, minuteId, timeStr) {
             const [rawH, rawM] = String(timeStr || "08:00").split(":");
-            const h = clampSegment(rawH, 23, 8);
-            const m = clampSegment(rawM, 59, 0);
+            const h = String(clampSegment(rawH, 23, 8)).padStart(2, "0");
+            const m = String(clampSegment(rawM, 59, 0)).padStart(2, "0");
 
-            document.getElementById(hourId).value = String(h).padStart(2, "0");
-            document.getElementById(minuteId).value = String(m).padStart(2, "0");
+            document.getElementById(hourId).value = h;
+            document.getElementById(minuteId).value = m;
+
+            const prefix = hourId.startsWith("start") ? "start" : "end";
+            syncWheelSelection(`${prefix}HourWheel`, h);
+            syncWheelSelection(`${prefix}MinuteWheel`, m);
         }
 
         function getFormattedTimeFromInputs(hourId, minuteId, fallbackHour, fallbackMinute) {
@@ -1189,10 +1401,15 @@
             return `${hPad}:${mPad}`;
         }
 
-        bindBoundedTimeField("startHour", 23, 8);
-        bindBoundedTimeField("startMinute", 59, 0);
-        bindBoundedTimeField("endHour", 23, 12);
-        bindBoundedTimeField("endMinute", 59, 0);
+        buildScrollWheel("startHourWheel", 23, "startHour");
+        buildScrollWheel("startMinuteWheel", 59, "startMinute");
+        buildScrollWheel("endHourWheel", 23, "endHour");
+        buildScrollWheel("endMinuteWheel", 59, "endMinute");
+
+        bindBoundedTimeField("startHour", 23, 8, "startHourWheel");
+        bindBoundedTimeField("startMinute", 59, 0, "startMinuteWheel");
+        bindBoundedTimeField("endHour", 23, 12, "endHourWheel");
+        bindBoundedTimeField("endMinute", 59, 0, "endMinuteWheel");
 
         // =====================================================
         // VIEW NAVIGATION (DASHBOARD <-> SETTINGS)
@@ -1209,6 +1426,7 @@
 
         function showDashboardView() {
             isSettingsOpen = false;
+            closeAllScrollPickers();
             body.classList.remove("settings-open");
             settingsView.classList.remove("active");
             dashboardView.style.display = "grid";
