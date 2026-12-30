@@ -291,7 +291,7 @@
         }
 
         body.time-pagi .sky-dome {
-            background: radial-gradient(circle at 50% 20%, rgba(251, 191, 36, 0.42), rgba(245, 158, 11, 0.14) 65%, rgba(18, 14, 10, 0.5) 100%);
+            background: radial-gradient(circle at 50% 95%, rgba(251, 146, 60, 0.45), rgba(251, 191, 36, 0.18) 55%, rgba(18, 14, 10, 0.65) 100%);
             box-shadow: 0 14px 45px rgba(251, 191, 36, 0.25);
         }
         body.time-pagi .scene-pagi { opacity: 1; transform: translateY(0) scale(1); }
@@ -314,37 +314,49 @@
         }
         body.time-malam .scene-malam { opacity: 1; transform: translateY(0) scale(1); }
 
-        /* --- Morning Ornaments --- */
-        .sun-pagi {
+        /* --- Morning Sunrise Ornaments --- */
+        .sunrise-rays {
             position: absolute;
-            top: 36px;
+            bottom: 36px;
             left: 50%;
             transform: translateX(-50%);
-            width: 52px;
+            width: 220px;
+            height: 92px;
+            background: conic-gradient(from 270deg at 50% 100%, transparent 0deg, rgba(253, 224, 71, 0.24) 22deg, transparent 42deg, rgba(251, 146, 60, 0.22) 68deg, transparent 90deg, rgba(253, 224, 71, 0.24) 116deg, transparent 138deg, rgba(251, 146, 60, 0.22) 162deg, transparent 180deg);
+            filter: blur(2px);
+            animation: sunrisePulse 5s ease-in-out infinite alternate;
+        }
+        .sunrise-orb {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 96px;
             height: 52px;
-            border-radius: 50%;
-            background: radial-gradient(circle, #fef9c3 0%, #fbbf24 55%, #ea580c 100%);
-            box-shadow: 0 0 32px rgba(251, 191, 36, 0.9), 0 0 65px rgba(245, 158, 11, 0.5);
-            animation: floatSlow 6s ease-in-out infinite;
+            border-top-left-radius: 96px;
+            border-top-right-radius: 96px;
+            background: linear-gradient(180deg, #fef9c3 0%, #fbbf24 55%, #ea580c 100%);
+            box-shadow: 0 -8px 34px rgba(251, 191, 36, 0.92), 0 -18px 65px rgba(249, 115, 22, 0.55);
+            animation: sunriseRise 5s ease-in-out infinite alternate;
         }
-        .halo-pagi {
+        .sunrise-horizon {
             position: absolute;
-            top: 17px;
+            bottom: 34px;
             left: 50%;
             transform: translateX(-50%);
-            width: 90px;
-            height: 90px;
-            border-radius: 50%;
-            border: 1.5px dashed rgba(253, 224, 71, 0.55);
-            animation: spinSlow 28s linear infinite;
+            width: 245px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(254, 240, 138, 0.9), rgba(251, 146, 60, 0.8), transparent);
+            box-shadow: 0 0 12px rgba(251, 191, 36, 0.65);
         }
-        .cloud-mini {
+        .sunrise-glow {
             position: absolute;
-            background: rgba(255, 255, 255, 0.22);
-            border-radius: 4px;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 36px;
+            background: linear-gradient(180deg, rgba(245, 158, 11, 0.08) 0%, rgba(124, 45, 18, 0.72) 100%);
         }
-        .cloud-pagi-1 { width: 64px; height: 14px; top: 86px; left: 56px; animation: driftRight 9s ease-in-out infinite alternate; }
-        .cloud-pagi-2 { width: 52px; height: 12px; top: 72px; right: 60px; animation: driftLeft 8s ease-in-out infinite alternate; }
 
         /* --- Afternoon Ornaments --- */
         .sun-siang {
@@ -368,6 +380,10 @@
             border-radius: 50%;
             border: 2px dotted rgba(186, 230, 253, 0.75);
             animation: spinSlow 20s linear infinite;
+        }
+        .cloud-mini {
+            position: absolute;
+            border-radius: 4px;
         }
         .cloud-siang-1 { width: 72px; height: 15px; top: 92px; left: 66px; background: rgba(224, 242, 254, 0.26); animation: driftRight 7s ease-in-out infinite alternate; }
         .cloud-siang-2 { width: 58px; height: 13px; top: 78px; right: 64px; background: rgba(224, 242, 254, 0.22); animation: driftLeft 7.5s ease-in-out infinite alternate; }
@@ -423,6 +439,14 @@
         .star-5 { top: 98px; left: 118px; width: 3px; height: 3px; animation-delay: 0.4s; }
         .star-6 { top: 102px; right: 116px; width: 3px; height: 3px; animation-delay: 1.9s; }
 
+        @keyframes sunriseRise {
+            0% { transform: translateX(-50%) translateY(6px); }
+            100% { transform: translateX(-50%) translateY(-4px); }
+        }
+        @keyframes sunrisePulse {
+            0% { opacity: 0.65; }
+            100% { opacity: 1; }
+        }
         @keyframes floatSlow {
             0%, 100% { transform: translateX(-50%) translateY(0px); }
             50% { transform: translateX(-50%) translateY(-5px); }
@@ -485,7 +509,7 @@
         }
 
         /* =====================================================
-           RIGHT METRIC STACK (BOXY SIDEBAR CARDS)
+           RIGHT METRIC STACK
         ===================================================== */
         .bottom-panel {
             display: grid;
@@ -583,8 +607,8 @@
         }
 
         .settings-panel {
-            width: min(500px, 100%);
-            background: rgba(10, 13, 22, 0.92);
+            width: min(560px, 100%);
+            background: rgba(10, 13, 22, 0.94);
             border: 1px solid rgba(255, 255, 255, 0.16);
             border-radius: 10px;
             padding: 28px;
@@ -635,7 +659,7 @@
         .fields-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 14px;
+            gap: 16px;
             margin-bottom: 18px;
         }
 
@@ -644,9 +668,7 @@
         }
 
         .field-label {
-            display: flex;
-            align-items: center;
-            gap: 7px;
+            display: block;
             font-size: 0.78rem;
             font-weight: 700;
             letter-spacing: 0.8px;
@@ -655,19 +677,21 @@
             margin-bottom: 8px;
         }
 
-        /* Bright Clock Icon in Settings */
-        .bright-clock-icon {
-            color: #f8fafc;
-            flex-shrink: 0;
+        /* Input Row + Outside Picker Button */
+        .time-control-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            position: relative;
         }
 
-        /* Bounded Hour (00-23) & Minute (01-60) Selectors */
         .bounded-time-box {
+            flex: 1;
             display: grid;
             grid-template-columns: 1fr auto 1fr;
             align-items: center;
-            gap: 6px;
-            padding: 6px 10px;
+            gap: 4px;
+            padding: 4px 8px;
             border-radius: 6px;
             background: #0d1220;
             border: 1px solid rgba(255, 255, 255, 0.22);
@@ -677,9 +701,9 @@
             border-color: #38bdf8;
         }
 
-        .time-select {
+        .time-num-input {
             width: 100%;
-            padding: 6px 4px;
+            padding: 6px 2px;
             background: transparent;
             border: none;
             color: #ffffff;
@@ -687,23 +711,86 @@
             font-weight: 800;
             font-variant-numeric: tabular-nums;
             text-align: center;
-            cursor: pointer;
             font-family: inherit;
+            -moz-appearance: textfield;
         }
 
-        .time-select:focus {
+        .time-num-input::-webkit-inner-spin-button,
+        .time-num-input::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        .time-num-input:focus {
             outline: none;
-        }
-
-        .time-select option {
-            background: #0d1220;
-            color: #ffffff;
         }
 
         .time-colon {
             font-size: 1.1rem;
             font-weight: 900;
             color: #f8fafc;
+        }
+
+        /* Bright Clock Picker Button Outside Box */
+        .picker-trigger-btn {
+            width: 42px;
+            height: 42px;
+            flex-shrink: 0;
+            border-radius: 6px;
+            background: rgba(248, 250, 252, 0.12);
+            border: 1px solid rgba(248, 250, 252, 0.34);
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.2s ease, border-color 0.2s ease;
+        }
+
+        .picker-trigger-btn:hover {
+            background: rgba(56, 189, 248, 0.22);
+            border-color: #38bdf8;
+        }
+
+        .time-popover {
+            display: none;
+            position: absolute;
+            top: calc(100% + 8px);
+            left: 0;
+            right: 0;
+            z-index: 40;
+            background: #0c111d;
+            border: 1px solid rgba(56, 189, 248, 0.45);
+            border-radius: 8px;
+            padding: 10px;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.75);
+        }
+
+        .time-popover.open {
+            display: block;
+        }
+
+        .popover-presets {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+        }
+
+        .preset-btn {
+            padding: 7px 6px;
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #f8fafc;
+            font-size: 0.82rem;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+            cursor: pointer;
+        }
+
+        .preset-btn:hover {
+            background: rgba(2, 132, 199, 0.35);
+            border-color: #38bdf8;
         }
 
         .field-input {
@@ -869,8 +956,8 @@
             .gear-btn { width: 38px; height: 38px; }
             #dashboardView { padding: 14px; gap: 14px; }
             .sky-dome { width: 230px; height: 115px; }
-            .sun-pagi, .sun-siang { width: 38px; height: 38px; top: 22px; }
-            .halo-pagi, .rays-siang { width: 66px; height: 66px; top: 8px; }
+            .sun-siang { width: 38px; height: 38px; top: 22px; }
+            .rays-siang { width: 66px; height: 66px; top: 8px; }
             .sun-sore { width: 44px; height: 44px; bottom: 14px; }
             .moon-malam { width: 36px; height: 36px; top: 22px; }
             .status-container { padding: 125px 20px 28px; }
@@ -930,12 +1017,12 @@
                 <div class="status-container" id="statusContainer">
                     <!-- SKY DOME ORNAMENT -->
                     <div class="sky-dome" aria-hidden="true">
-                        <!-- Morning (05:01 - 10:00) -->
+                        <!-- Morning Sunrise (05:01 - 10:00) -->
                         <div class="sky-scene scene-pagi">
-                            <div class="halo-pagi"></div>
-                            <div class="sun-pagi"></div>
-                            <div class="cloud-mini cloud-pagi-1"></div>
-                            <div class="cloud-mini cloud-pagi-2"></div>
+                            <div class="sunrise-rays"></div>
+                            <div class="sunrise-orb"></div>
+                            <div class="sunrise-horizon"></div>
+                            <div class="sunrise-glow"></div>
                         </div>
 
                         <!-- Afternoon (10:01 - 15:00) -->
@@ -1023,35 +1110,61 @@
                     </label>
 
                     <div class="fields-grid">
-                        <!-- START TIME (Hour: 00-23, Minute: 01-60) -->
+                        <!-- START TIME -->
                         <div>
-                            <label class="field-label" for="startHour">
-                                <svg class="bright-clock-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#f8fafc" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                                    <circle cx="12" cy="12" r="10"></circle>
-                                    <polyline points="12 6 12 12 16 14"></polyline>
-                                </svg>
-                                Start Time (WIB)
-                            </label>
-                            <div class="bounded-time-box">
-                                <select id="startHour" class="time-select" aria-label="Start Hour"></select>
-                                <span class="time-colon">:</span>
-                                <select id="startMinute" class="time-select" aria-label="Start Minute"></select>
+                            <label class="field-label" for="startHour">Start Time (WIB)</label>
+                            <div class="time-control-row">
+                                <div class="bounded-time-box">
+                                    <input type="number" id="startHour" class="time-num-input" min="0" max="23" value="08" aria-label="Start Hour">
+                                    <span class="time-colon">:</span>
+                                    <input type="number" id="startMinute" class="time-num-input" min="0" max="59" value="00" aria-label="Start Minute">
+                                </div>
+                                <button type="button" class="picker-trigger-btn" onclick="toggleTimePopover('start')" title="Pick start time" aria-label="Pick start time">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="12" cy="12" r="10"></circle>
+                                        <polyline points="12 6 12 12 16 14"></polyline>
+                                    </svg>
+                                </button>
+
+                                <div class="time-popover" id="startPopover">
+                                    <div class="popover-presets">
+                                        <button type="button" class="preset-btn" onclick="applyPresetTime('start', '06:00')">06:00</button>
+                                        <button type="button" class="preset-btn" onclick="applyPresetTime('start', '08:00')">08:00</button>
+                                        <button type="button" class="preset-btn" onclick="applyPresetTime('start', '12:00')">12:00</button>
+                                        <button type="button" class="preset-btn" onclick="applyPresetTime('start', '16:00')">16:00</button>
+                                        <button type="button" class="preset-btn" onclick="applyPresetTime('start', '21:00')">21:00</button>
+                                        <button type="button" class="preset-btn" onclick="applyPresetTime('start', '22:00')">22:00</button>
+                                    </div>
+                                </div>
                             </div>
                         </div>
 
-                        <!-- END TIME (Hour: 00-23, Minute: 01-60) -->
+                        <!-- END TIME -->
                         <div>
-                            <label class="field-label" for="endHour">
-                                <svg class="bright-clock-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#f8fafc" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                                    <circle cx="12" cy="12" r="10"></circle>
-                                    <polyline points="12 6 12 12 16 14"></polyline>
-                                </svg>
-                                End Time (WIB)
-                            </label>
-                            <div class="bounded-time-box">
-                                <select id="endHour" class="time-select" aria-label="End Hour"></select>
-                                <span class="time-colon">:</span>
-                                <select id="endMinute" class="time-select" aria-label="End Minute"></select>
+                            <label class="field-label" for="endHour">End Time (WIB)</label>
+                            <div class="time-control-row">
+                                <div class="bounded-time-box">
+                                    <input type="number" id="endHour" class="time-num-input" min="0" max="23" value="12" aria-label="End Hour">
+                                    <span class="time-colon">:</span>
+                                    <input type="number" id="endMinute" class="time-num-input" min="0" max="59" value="00" aria-label="End Minute">
+                                </div>
+                                <button type="button" class="picker-trigger-btn" onclick="toggleTimePopover('end')" title="Pick end time" aria-label="Pick end time">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="12" cy="12" r="10"></circle>
+                                        <polyline points="12 6 12 12 16 14"></polyline>
+                                    </svg>
+                                </button>
+
+                                <div class="time-popover" id="endPopover">
+                                    <div class="popover-presets">
+                                        <button type="button" class="preset-btn" onclick="applyPresetTime('end', '05:00')">05:00</button>
+                                        <button type="button" class="preset-btn" onclick="applyPresetTime('end', '10:00')">10:00</button>
+                                        <button type="button" class="preset-btn" onclick="applyPresetTime('end', '12:00')">12:00</button>
+                                        <button type="button" class="preset-btn" onclick="applyPresetTime('end', '14:00')">14:00</button>
+                                        <button type="button" class="preset-btn" onclick="applyPresetTime('end', '19:00')">19:00</button>
+                                        <button type="button" class="preset-btn" onclick="applyPresetTime('end', '20:00')">20:00</button>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -1120,79 +1233,65 @@
         const warningMessage = document.getElementById("warningMessage");
 
         // =====================================================
-        // POPULATE BOUNDED TIME DROPDOWNS (Hour: 00-23, Min: 01-60)
+        // BOUNDED TIME INPUTS (HH: 00-23, MM: 00-59) + POPOVER
         // =====================================================
-        function initBoundedTimeSelectors() {
-            const hourIds = ["startHour", "endHour"];
-            const minuteIds = ["startMinute", "endMinute"];
-
-            hourIds.forEach(id => {
-                const el = document.getElementById(id);
-                el.innerHTML = "";
-                for (let h = 0; h <= 23; h++) {
-                    const val = String(h).padStart(2, "0");
-                    const opt = document.createElement("option");
-                    opt.value = val;
-                    opt.textContent = val;
-                    el.appendChild(opt);
-                }
-            });
-
-            minuteIds.forEach(id => {
-                const el = document.getElementById(id);
-                el.innerHTML = "";
-                for (let m = 1; m <= 60; m++) {
-                    const val = String(m).padStart(2, "0");
-                    const opt = document.createElement("option");
-                    opt.value = val;
-                    opt.textContent = val;
-                    el.appendChild(opt);
-                }
-            });
+        function clampAndPad(inputEl, min, max, fallback) {
+            let num = parseInt(inputEl.value, 10);
+            if (!Number.isFinite(num)) num = fallback;
+            num = Math.min(max, Math.max(min, num));
+            inputEl.value = String(num).padStart(2, "0");
+            return num;
         }
 
-        // Convert HH:MM from server into bounded dropdown values (Hour 00-23, Minute 01-60)
+        function bindTimeInputClamp(hourId, minuteId) {
+            const hEl = document.getElementById(hourId);
+            const mEl = document.getElementById(minuteId);
+
+            hEl.addEventListener("blur", () => clampAndPad(hEl, 0, 23, 0));
+            mEl.addEventListener("blur", () => clampAndPad(mEl, 0, 59, 0));
+        }
+
         function setBoundedTimeInputs(hourId, minuteId, timeStr) {
             const [rawH, rawM] = String(timeStr || "08:00").split(":").map(Number);
-            let h = Number.isFinite(rawH) ? Math.min(23, Math.max(0, rawH)) : 8;
-            let m = Number.isFinite(rawM) ? rawM : 0;
-
-            if (m === 0) {
-                if (h === 0) {
-                    // 00:00 maps cleanly to 00:01 on 01-60 minute scale
-                    h = 0;
-                    m = 1;
-                } else {
-                    // e.g. 08:00 -> 07:60
-                    h = h - 1;
-                    m = 60;
-                }
-            } else {
-                m = Math.min(60, Math.max(1, m));
-            }
+            const h = Number.isFinite(rawH) ? Math.min(23, Math.max(0, rawH)) : 8;
+            const m = Number.isFinite(rawM) ? Math.min(59, Math.max(0, rawM)) : 0;
 
             document.getElementById(hourId).value = String(h).padStart(2, "0");
             document.getElementById(minuteId).value = String(m).padStart(2, "0");
         }
 
-        // Convert bounded dropdown values (Hour 00-23, Minute 01-60) back to standard HH:MM
         function getFormattedTimeFromInputs(hourId, minuteId) {
-            let h = parseInt(document.getElementById(hourId).value, 10) || 0;
-            let m = parseInt(document.getElementById(minuteId).value, 10) || 1;
-
-            if (m === 60) {
-                if (h < 23) {
-                    h += 1;
-                    m = 0;
-                } else {
-                    m = 59;
-                }
-            }
-
+            const h = clampAndPad(document.getElementById(hourId), 0, 23, 0);
+            const m = clampAndPad(document.getElementById(minuteId), 0, 59, 0);
             return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
         }
 
-        initBoundedTimeSelectors();
+        function toggleTimePopover(which) {
+            const targetId = which === "start" ? "startPopover" : "endPopover";
+            const otherId = which === "start" ? "endPopover" : "startPopover";
+            document.getElementById(otherId).classList.remove("open");
+            document.getElementById(targetId).classList.toggle("open");
+        }
+
+        function applyPresetTime(which, timeStr) {
+            if (which === "start") {
+                setBoundedTimeInputs("startHour", "startMinute", timeStr);
+                document.getElementById("startPopover").classList.remove("open");
+            } else {
+                setBoundedTimeInputs("endHour", "endMinute", timeStr);
+                document.getElementById("endPopover").classList.remove("open");
+            }
+        }
+
+        document.addEventListener("click", (e) => {
+            if (!e.target.closest(".time-control-row")) {
+                document.getElementById("startPopover").classList.remove("open");
+                document.getElementById("endPopover").classList.remove("open");
+            }
+        });
+
+        bindTimeInputClamp("startHour", "startMinute");
+        bindTimeInputClamp("endHour", "endMinute");
 
         // =====================================================
         // VIEW NAVIGATION (DASHBOARD <-> SETTINGS)
@@ -1211,6 +1310,8 @@
             isSettingsOpen = false;
             body.classList.remove("settings-open");
             settingsView.classList.remove("active");
+            document.getElementById("startPopover").classList.remove("open");
+            document.getElementById("endPopover").classList.remove("open");
             dashboardView.style.display = "grid";
             toggleMenuBtn.classList.remove("active");
         }
