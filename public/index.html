@@ -704,10 +704,15 @@
             font-variant-numeric: tabular-nums;
             text-align: center;
             font-family: inherit;
+            -moz-appearance: textfield;
         }
 
+        .time-num-input::-webkit-inner-spin-button,
+        .time-num-input::-webkit-outer-spin-button,
         .time-num-input::-webkit-calendar-picker-indicator {
+            -webkit-appearance: none;
             display: none !important;
+            margin: 0;
             opacity: 0;
         }
 
@@ -924,7 +929,7 @@
                 <div class="header-center-clock">
                     <div id="digitalClock" class="header-clock">00:00:00</div>
                 </div>
-                
+
                 <!-- RIGHT: GEAR BUTTON & UNNES LOGO -->
                 <div class="logo-group">
                     <button type="button" class="gear-btn" id="toggleMenuBtn" onclick="toggleMenuView()" title="Settings" aria-label="Settings">
@@ -1038,29 +1043,26 @@
                     </label>
 
                     <div class="fields-grid">
-                        <!-- START TIME (Direct Type + Bounded 00-23 / 00-59) -->
+                        <!-- START TIME (Direct Type + Bounded 00-23 / 00-59, No Datalist Popup) -->
                         <div>
                             <label class="field-label" for="startHour">Start Time (WIB)</label>
                             <div class="bounded-time-box">
-                                <input type="text" id="startHour" class="time-num-input" inputmode="numeric" maxlength="2" list="hourOptions" value="08" aria-label="Start Hour" autocomplete="off">
+                                <input type="number" id="startHour" class="time-num-input" min="0" max="23" value="08" aria-label="Start Hour" autocomplete="off">
                                 <span class="time-colon">:</span>
-                                <input type="text" id="startMinute" class="time-num-input" inputmode="numeric" maxlength="2" list="minuteOptions" value="00" aria-label="Start Minute" autocomplete="off">
+                                <input type="number" id="startMinute" class="time-num-input" min="0" max="59" value="00" aria-label="Start Minute" autocomplete="off">
                             </div>
                         </div>
 
-                        <!-- END TIME (Direct Type + Bounded 00-23 / 00-59) -->
+                        <!-- END TIME (Direct Type + Bounded 00-23 / 00-59, No Datalist Popup) -->
                         <div>
                             <label class="field-label" for="endHour">End Time (WIB)</label>
                             <div class="bounded-time-box">
-                                <input type="text" id="endHour" class="time-num-input" inputmode="numeric" maxlength="2" list="hourOptions" value="12" aria-label="End Hour" autocomplete="off">
+                                <input type="number" id="endHour" class="time-num-input" min="0" max="23" value="12" aria-label="End Hour" autocomplete="off">
                                 <span class="time-colon">:</span>
-                                <input type="text" id="endMinute" class="time-num-input" inputmode="numeric" maxlength="2" list="minuteOptions" value="00" aria-label="End Minute" autocomplete="off">
+                                <input type="number" id="endMinute" class="time-num-input" min="0" max="59" value="00" aria-label="End Minute" autocomplete="off">
                             </div>
                         </div>
                     </div>
-
-                    <datalist id="hourOptions"></datalist>
-                    <datalist id="minuteOptions"></datalist>
 
                     <div class="field-group">
                         <label class="field-label" for="dbThreshold">Noise Threshold (dB)</label>
@@ -1128,31 +1130,12 @@
         // =====================================================
         // BOUNDED TIME INPUTS (HH: 00-23, MM: 00-59)
         // =====================================================
-        function initTimeDatalists() {
-            const hourList = document.getElementById("hourOptions");
-            const minuteList = document.getElementById("minuteOptions");
-
-            hourList.innerHTML = "";
-            for (let h = 0; h <= 23; h++) {
-                const opt = document.createElement("option");
-                opt.value = String(h).padStart(2, "0");
-                hourList.appendChild(opt);
-            }
-
-            minuteList.innerHTML = "";
-            for (let m = 0; m <= 59; m++) {
-                const opt = document.createElement("option");
-                opt.value = String(m).padStart(2, "0");
-                minuteList.appendChild(opt);
-            }
-        }
-
         function clampSegment(rawVal, maxVal, fallback) {
-            const digitsOnly = String(rawVal || "").replace(/\D/g, "");
-            if (!digitsOnly) return fallback;
-            const parsed = parseInt(digitsOnly, 10);
-            if (!Number.isFinite(parsed)) return fallback;
-            return Math.min(maxVal, Math.max(0, parsed));
+            const num = parseInt(String(rawVal ?? "").replace(/[^\d-]/g, ""), 10);
+            if (!Number.isFinite(num)) return fallback;
+            if (num > maxVal) return maxVal;
+            if (num < 0) return 0;
+            return num;
         }
 
         function bindBoundedTimeField(id, maxVal, fallback) {
@@ -1163,16 +1146,16 @@
             });
 
             el.addEventListener("input", () => {
-                const digitsOnly = el.value.replace(/\D/g, "").slice(0, 2);
-                if (digitsOnly === "") {
+                if (el.value === "" || el.value === "-") return;
+                const num = parseInt(el.value, 10);
+                if (!Number.isFinite(num)) {
                     el.value = "";
                     return;
                 }
-                const num = parseInt(digitsOnly, 10);
                 if (num > maxVal) {
                     el.value = String(maxVal).padStart(2, "0");
-                } else {
-                    el.value = digitsOnly;
+                } else if (num < 0) {
+                    el.value = "00";
                 }
             });
 
@@ -1206,7 +1189,6 @@
             return `${hPad}:${mPad}`;
         }
 
-        initTimeDatalists();
         bindBoundedTimeField("startHour", 23, 8);
         bindBoundedTimeField("startMinute", 59, 0);
         bindBoundedTimeField("endHour", 23, 12);
@@ -1290,7 +1272,7 @@
             const hours = String(now.getHours()).padStart(2, '0');
             const minutes = String(now.getMinutes()).padStart(2, '0');
             const seconds = String(now.getSeconds()).padStart(2, '0');
-            
+
             clockElement.innerText = `${hours}:${minutes}:${seconds}`;
             syncSkyWithWebClock();
         }
