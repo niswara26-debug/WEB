@@ -677,12 +677,11 @@
             margin-bottom: 8px;
         }
 
-        /* Input Row + Outside Picker Button */
+        /* 24h Scrollable Select Row + Outside Down-Arrow Button */
         .time-control-row {
             display: flex;
             align-items: center;
             gap: 8px;
-            position: relative;
         }
 
         .bounded-time-box {
@@ -701,9 +700,9 @@
             border-color: #38bdf8;
         }
 
-        .time-num-input {
+        .time-select {
             width: 100%;
-            padding: 6px 2px;
+            padding: 6px 4px;
             background: transparent;
             border: none;
             color: #ffffff;
@@ -711,18 +710,17 @@
             font-weight: 800;
             font-variant-numeric: tabular-nums;
             text-align: center;
+            cursor: pointer;
             font-family: inherit;
-            -moz-appearance: textfield;
         }
 
-        .time-num-input::-webkit-inner-spin-button,
-        .time-num-input::-webkit-outer-spin-button {
-            -webkit-appearance: none;
-            margin: 0;
-        }
-
-        .time-num-input:focus {
+        .time-select:focus {
             outline: none;
+        }
+
+        .time-select option {
+            background: #0d1220;
+            color: #ffffff;
         }
 
         .time-colon {
@@ -731,7 +729,7 @@
             color: #f8fafc;
         }
 
-        /* Bright Clock Picker Button Outside Box */
+        /* Down-Arrow Button Outside Box */
         .picker-trigger-btn {
             width: 42px;
             height: 42px;
@@ -749,47 +747,6 @@
 
         .picker-trigger-btn:hover {
             background: rgba(56, 189, 248, 0.22);
-            border-color: #38bdf8;
-        }
-
-        .time-popover {
-            display: none;
-            position: absolute;
-            top: calc(100% + 8px);
-            left: 0;
-            right: 0;
-            z-index: 40;
-            background: #0c111d;
-            border: 1px solid rgba(56, 189, 248, 0.45);
-            border-radius: 8px;
-            padding: 10px;
-            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.75);
-        }
-
-        .time-popover.open {
-            display: block;
-        }
-
-        .popover-presets {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 6px;
-        }
-
-        .preset-btn {
-            padding: 7px 6px;
-            border-radius: 5px;
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            color: #f8fafc;
-            font-size: 0.82rem;
-            font-weight: 700;
-            font-variant-numeric: tabular-nums;
-            cursor: pointer;
-        }
-
-        .preset-btn:hover {
-            background: rgba(2, 132, 199, 0.35);
             border-color: #38bdf8;
         }
 
@@ -1110,61 +1067,37 @@
                     </label>
 
                     <div class="fields-grid">
-                        <!-- START TIME -->
+                        <!-- START TIME (24h Scroll Select + Outside Down Arrow) -->
                         <div>
                             <label class="field-label" for="startHour">Start Time (WIB)</label>
                             <div class="time-control-row">
                                 <div class="bounded-time-box">
-                                    <input type="number" id="startHour" class="time-num-input" min="0" max="23" value="08" aria-label="Start Hour">
+                                    <select id="startHour" class="time-select" aria-label="Start Hour"></select>
                                     <span class="time-colon">:</span>
-                                    <input type="number" id="startMinute" class="time-num-input" min="0" max="59" value="00" aria-label="Start Minute">
+                                    <select id="startMinute" class="time-select" aria-label="Start Minute"></select>
                                 </div>
-                                <button type="button" class="picker-trigger-btn" onclick="toggleTimePopover('start')" title="Pick start time" aria-label="Pick start time">
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                                        <circle cx="12" cy="12" r="10"></circle>
-                                        <polyline points="12 6 12 12 16 14"></polyline>
+                                <button type="button" class="picker-trigger-btn" onclick="openTimeDropdown('startHour')" title="Select start hour" aria-label="Select start hour">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="6 9 12 15 18 9"></polyline>
                                     </svg>
                                 </button>
-
-                                <div class="time-popover" id="startPopover">
-                                    <div class="popover-presets">
-                                        <button type="button" class="preset-btn" onclick="applyPresetTime('start', '06:00')">06:00</button>
-                                        <button type="button" class="preset-btn" onclick="applyPresetTime('start', '08:00')">08:00</button>
-                                        <button type="button" class="preset-btn" onclick="applyPresetTime('start', '12:00')">12:00</button>
-                                        <button type="button" class="preset-btn" onclick="applyPresetTime('start', '16:00')">16:00</button>
-                                        <button type="button" class="preset-btn" onclick="applyPresetTime('start', '21:00')">21:00</button>
-                                        <button type="button" class="preset-btn" onclick="applyPresetTime('start', '22:00')">22:00</button>
-                                    </div>
-                                </div>
                             </div>
                         </div>
 
-                        <!-- END TIME -->
+                        <!-- END TIME (24h Scroll Select + Outside Down Arrow) -->
                         <div>
                             <label class="field-label" for="endHour">End Time (WIB)</label>
                             <div class="time-control-row">
                                 <div class="bounded-time-box">
-                                    <input type="number" id="endHour" class="time-num-input" min="0" max="23" value="12" aria-label="End Hour">
+                                    <select id="endHour" class="time-select" aria-label="End Hour"></select>
                                     <span class="time-colon">:</span>
-                                    <input type="number" id="endMinute" class="time-num-input" min="0" max="59" value="00" aria-label="End Minute">
+                                    <select id="endMinute" class="time-select" aria-label="End Minute"></select>
                                 </div>
-                                <button type="button" class="picker-trigger-btn" onclick="toggleTimePopover('end')" title="Pick end time" aria-label="Pick end time">
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                                        <circle cx="12" cy="12" r="10"></circle>
-                                        <polyline points="12 6 12 12 16 14"></polyline>
+                                <button type="button" class="picker-trigger-btn" onclick="openTimeDropdown('endHour')" title="Select end hour" aria-label="Select end hour">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="6 9 12 15 18 9"></polyline>
                                     </svg>
                                 </button>
-
-                                <div class="time-popover" id="endPopover">
-                                    <div class="popover-presets">
-                                        <button type="button" class="preset-btn" onclick="applyPresetTime('end', '05:00')">05:00</button>
-                                        <button type="button" class="preset-btn" onclick="applyPresetTime('end', '10:00')">10:00</button>
-                                        <button type="button" class="preset-btn" onclick="applyPresetTime('end', '12:00')">12:00</button>
-                                        <button type="button" class="preset-btn" onclick="applyPresetTime('end', '14:00')">14:00</button>
-                                        <button type="button" class="preset-btn" onclick="applyPresetTime('end', '19:00')">19:00</button>
-                                        <button type="button" class="preset-btn" onclick="applyPresetTime('end', '20:00')">20:00</button>
-                                    </div>
-                                </div>
                             </div>
                         </div>
                     </div>
@@ -1233,22 +1166,48 @@
         const warningMessage = document.getElementById("warningMessage");
 
         // =====================================================
-        // BOUNDED TIME INPUTS (HH: 00-23, MM: 00-59) + POPOVER
+        // POPULATE 24h SCROLLABLE SELECTS (HH: 00-23, MM: 00-59)
         // =====================================================
-        function clampAndPad(inputEl, min, max, fallback) {
-            let num = parseInt(inputEl.value, 10);
-            if (!Number.isFinite(num)) num = fallback;
-            num = Math.min(max, Math.max(min, num));
-            inputEl.value = String(num).padStart(2, "0");
-            return num;
+        function initTimeSelects() {
+            const hourIds = ["startHour", "endHour"];
+            const minuteIds = ["startMinute", "endMinute"];
+
+            hourIds.forEach(id => {
+                const el = document.getElementById(id);
+                el.innerHTML = "";
+                for (let h = 0; h <= 23; h++) {
+                    const val = String(h).padStart(2, "0");
+                    const opt = document.createElement("option");
+                    opt.value = val;
+                    opt.textContent = val;
+                    el.appendChild(opt);
+                }
+            });
+
+            minuteIds.forEach(id => {
+                const el = document.getElementById(id);
+                el.innerHTML = "";
+                for (let m = 0; m <= 59; m++) {
+                    const val = String(m).padStart(2, "0");
+                    const opt = document.createElement("option");
+                    opt.value = val;
+                    opt.textContent = val;
+                    el.appendChild(opt);
+                }
+            });
         }
 
-        function bindTimeInputClamp(hourId, minuteId) {
-            const hEl = document.getElementById(hourId);
-            const mEl = document.getElementById(minuteId);
-
-            hEl.addEventListener("blur", () => clampAndPad(hEl, 0, 23, 0));
-            mEl.addEventListener("blur", () => clampAndPad(mEl, 0, 59, 0));
+        function openTimeDropdown(selectId) {
+            const el = document.getElementById(selectId);
+            if (!el) return;
+            el.focus();
+            if (typeof el.showPicker === "function") {
+                try {
+                    el.showPicker();
+                } catch (_) {
+                    el.click();
+                }
+            }
         }
 
         function setBoundedTimeInputs(hourId, minuteId, timeStr) {
@@ -1261,37 +1220,12 @@
         }
 
         function getFormattedTimeFromInputs(hourId, minuteId) {
-            const h = clampAndPad(document.getElementById(hourId), 0, 23, 0);
-            const m = clampAndPad(document.getElementById(minuteId), 0, 59, 0);
-            return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
+            const h = String(document.getElementById(hourId).value || "00").padStart(2, "0");
+            const m = String(document.getElementById(minuteId).value || "00").padStart(2, "0");
+            return `${h}:${m}`;
         }
 
-        function toggleTimePopover(which) {
-            const targetId = which === "start" ? "startPopover" : "endPopover";
-            const otherId = which === "start" ? "endPopover" : "startPopover";
-            document.getElementById(otherId).classList.remove("open");
-            document.getElementById(targetId).classList.toggle("open");
-        }
-
-        function applyPresetTime(which, timeStr) {
-            if (which === "start") {
-                setBoundedTimeInputs("startHour", "startMinute", timeStr);
-                document.getElementById("startPopover").classList.remove("open");
-            } else {
-                setBoundedTimeInputs("endHour", "endMinute", timeStr);
-                document.getElementById("endPopover").classList.remove("open");
-            }
-        }
-
-        document.addEventListener("click", (e) => {
-            if (!e.target.closest(".time-control-row")) {
-                document.getElementById("startPopover").classList.remove("open");
-                document.getElementById("endPopover").classList.remove("open");
-            }
-        });
-
-        bindTimeInputClamp("startHour", "startMinute");
-        bindTimeInputClamp("endHour", "endMinute");
+        initTimeSelects();
 
         // =====================================================
         // VIEW NAVIGATION (DASHBOARD <-> SETTINGS)
@@ -1310,8 +1244,6 @@
             isSettingsOpen = false;
             body.classList.remove("settings-open");
             settingsView.classList.remove("active");
-            document.getElementById("startPopover").classList.remove("open");
-            document.getElementById("endPopover").classList.remove("open");
             dashboardView.style.display = "grid";
             toggleMenuBtn.classList.remove("active");
         }
