@@ -47,7 +47,6 @@
             background: radial-gradient(circle at 25% 0%, #161a36 0%, #0b0d1b 48%, #05060a 100%);
         }
 
-        /* Danger Mode Override */
         body.berisik-mode:not(.settings-open) {
             background: #8f0c06 !important;
             color: #ffffff !important;
@@ -233,228 +232,147 @@
         }
 
         /* =====================================================
-           VIEW 1: BENTO GRID WORKSPACE
+           VIEW 1: 3-COLUMN HORIZONTAL BENTO
+           [ INTENSITAS ] | [ WAITING (CENTER) ] | [ AKTIVITAS ]
         ===================================================== */
         #dashboardView {
             flex: 1;
             display: grid;
-            grid-template-columns: 1.65fr 1fr;
+            grid-template-columns: 0.72fr 1.65fr 0.72fr;
             gap: 20px;
             padding: 20px;
+            align-items: stretch;
+        }
+
+        .side-box {
+            padding: 24px 22px;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.11);
+            position: relative;
+            z-index: 10;
         }
 
         .status-container {
             position: relative;
             border-radius: 10px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgba(255, 255, 255, 0.025);
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             text-align: center;
-            padding: 56px 32px 42px;
+            padding: 56px 28px 42px;
             overflow: hidden;
         }
 
         /* =====================================================
-           SKY DOME ORNAMENT (TOP-LEFT CORNER)
+           ORNAMENT: ACOUSTIC PULSE RADAR (TOP-LEFT)
         ===================================================== */
-        .sky-dome {
+        .pulse-ornament {
             position: absolute;
             top: 16px;
             left: 16px;
-            transform: none;
-            width: 170px;
-            height: 112px;
-            border-radius: 10px 10px 110px 10px;
-            overflow: hidden;
+            width: 148px;
+            height: 76px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgba(6, 10, 18, 0.65);
+            backdrop-filter: blur(6px);
+            padding: 10px 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
             pointer-events: none;
-            z-index: 1;
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            transition: background 1s ease, box-shadow 1s ease, opacity 0.4s ease;
+            z-index: 2;
+            transition: border-color 0.6s ease, box-shadow 0.6s ease, opacity 0.4s ease;
         }
 
-        body.berisik-mode:not(.settings-open) .sky-dome {
+        body.berisik-mode:not(.settings-open) .pulse-ornament {
             opacity: 0;
         }
 
-        .sky-scene {
-            position: absolute;
-            inset: 0;
-            opacity: 0;
-            transform: translateY(-6px) scale(0.96);
-            transition: opacity 0.9s ease, transform 0.9s ease;
+        body.time-pagi .pulse-ornament {
+            --accent: #fbbf24;
+            --accent-soft: rgba(251, 191, 36, 0.25);
+            border-color: rgba(251, 191, 36, 0.35);
+            box-shadow: 0 8px 24px rgba(251, 191, 36, 0.12);
+        }
+        body.time-siang .pulse-ornament {
+            --accent: #38bdf8;
+            --accent-soft: rgba(56, 189, 248, 0.25);
+            border-color: rgba(56, 189, 248, 0.35);
+            box-shadow: 0 8px 24px rgba(56, 189, 248, 0.14);
+        }
+        body.time-sore .pulse-ornament {
+            --accent: #fb923c;
+            --accent-soft: rgba(251, 146, 60, 0.25);
+            border-color: rgba(251, 146, 60, 0.35);
+            box-shadow: 0 8px 24px rgba(251, 146, 60, 0.14);
+        }
+        body.time-malam .pulse-ornament {
+            --accent: #818cf8;
+            --accent-soft: rgba(129, 140, 248, 0.25);
+            border-color: rgba(129, 140, 248, 0.35);
+            box-shadow: 0 8px 24px rgba(129, 140, 248, 0.14);
         }
 
-        body.time-pagi .sky-dome {
-            background: radial-gradient(circle at 28% 92%, rgba(251, 146, 60, 0.48), rgba(251, 191, 36, 0.2) 58%, rgba(18, 14, 10, 0.72) 100%);
-            box-shadow: 0 10px 30px rgba(251, 191, 36, 0.22);
-        }
-        body.time-pagi .scene-pagi { opacity: 1; transform: translateY(0) scale(1); }
-
-        body.time-siang .sky-dome {
-            background: radial-gradient(circle at 38% 28%, rgba(56, 189, 248, 0.45), rgba(14, 165, 233, 0.16) 65%, rgba(10, 24, 41, 0.58) 100%);
-            box-shadow: 0 10px 30px rgba(56, 189, 248, 0.24);
-        }
-        body.time-siang .scene-siang { opacity: 1; transform: translateY(0) scale(1); }
-
-        body.time-sore .sky-dome {
-            background: radial-gradient(circle at 34% 82%, rgba(249, 115, 22, 0.48), rgba(168, 85, 247, 0.22) 60%, rgba(29, 17, 36, 0.62) 100%);
-            box-shadow: 0 10px 30px rgba(249, 115, 22, 0.24);
-        }
-        body.time-sore .scene-sore { opacity: 1; transform: translateY(0) scale(1); }
-
-        body.time-malam .sky-dome {
-            background: radial-gradient(circle at 38% 30%, rgba(129, 140, 248, 0.36), rgba(49, 46, 129, 0.24) 65%, rgba(11, 13, 26, 0.68) 100%);
-            box-shadow: 0 10px 30px rgba(129, 140, 248, 0.2);
-        }
-        body.time-malam .scene-malam { opacity: 1; transform: translateY(0) scale(1); }
-
-        /* --- Morning Sunrise Ornaments --- */
-        .sunrise-rays {
-            position: absolute;
-            bottom: 24px;
-            left: 44px;
-            width: 112px;
-            height: 56px;
-            background: conic-gradient(from 270deg at 50% 100%, transparent 0deg, rgba(253, 224, 71, 0.24) 22deg, transparent 42deg, rgba(251, 146, 60, 0.22) 68deg, transparent 90deg, rgba(253, 224, 71, 0.24) 116deg, transparent 138deg, rgba(251, 146, 60, 0.22) 162deg, transparent 180deg);
-            filter: blur(2px);
-            animation: sunrisePulse 5s ease-in-out infinite alternate;
-        }
-        .sunrise-orb {
-            position: absolute;
-            bottom: 8px;
-            left: 52px;
-            width: 64px;
-            height: 34px;
-            border-top-left-radius: 64px;
-            border-top-right-radius: 64px;
-            background: linear-gradient(180deg, #fef9c3 0%, #fbbf24 55%, #ea580c 100%);
-            box-shadow: 0 -6px 24px rgba(251, 191, 36, 0.92);
-            animation: sunriseRise 5s ease-in-out infinite alternate;
-        }
-        .sunrise-horizon {
-            position: absolute;
-            bottom: 24px;
-            left: 14px;
-            width: 132px;
-            height: 2px;
-            background: linear-gradient(90deg, transparent, rgba(254, 240, 138, 0.9), rgba(251, 146, 60, 0.8), transparent);
-        }
-        .sunrise-glow {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            height: 24px;
-            background: linear-gradient(180deg, rgba(245, 158, 11, 0.08) 0%, rgba(124, 45, 18, 0.72) 100%);
+        .pulse-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.65rem;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            color: var(--accent, #94a3b8);
         }
 
-        /* --- Afternoon Ornaments --- */
-        .sun-siang {
-            position: absolute;
-            top: 24px;
-            left: 56px;
-            width: 40px;
-            height: 40px;
+        .pulse-beacon {
+            width: 7px;
+            height: 7px;
             border-radius: 50%;
-            background: radial-gradient(circle, #ffffff 0%, #fef08a 60%, #38bdf8 100%);
-            box-shadow: 0 0 26px rgba(253, 224, 71, 0.95), 0 0 48px rgba(56, 189, 248, 0.6);
+            background: var(--accent, #94a3b8);
+            box-shadow: 0 0 10px var(--accent, #94a3b8);
+            animation: beaconBlink 1.8s ease-in-out infinite;
         }
-        .rays-siang {
-            position: absolute;
-            top: 12px;
-            left: 44px;
-            width: 64px;
-            height: 64px;
-            border-radius: 50%;
-            border: 2px dotted rgba(186, 230, 253, 0.75);
-            animation: spinSlow 20s linear infinite;
-        }
-        .cloud-mini {
-            position: absolute;
-            border-radius: 4px;
-        }
-        .cloud-siang-1 { width: 48px; height: 10px; top: 74px; left: 22px; background: rgba(224, 242, 254, 0.26); animation: driftRight 7s ease-in-out infinite alternate; }
-        .cloud-siang-2 { width: 38px; height: 9px; top: 62px; left: 96px; background: rgba(224, 242, 254, 0.22); animation: driftLeft 7.5s ease-in-out infinite alternate; }
 
-        /* --- Evening Ornaments --- */
-        .sun-sore {
-            position: absolute;
-            bottom: 18px;
-            left: 58px;
-            width: 46px;
-            height: 46px;
-            border-radius: 50%;
-            background: linear-gradient(180deg, #fed7aa 0%, #f97316 50%, #db2777 100%);
-            box-shadow: 0 0 26px rgba(249, 115, 22, 0.9);
+        .pulse-bars {
+            display: flex;
+            align-items: flex-end;
+            gap: 4px;
+            height: 32px;
         }
-        .horizon-sore {
-            position: absolute;
-            bottom: 26px;
-            left: 16px;
-            width: 124px;
-            height: 1.5px;
-            background: linear-gradient(90deg, transparent, rgba(253, 186, 116, 0.8), transparent);
-        }
-        .cloud-sore-1 { width: 44px; height: 9px; top: 28px; left: 22px; background: rgba(251, 146, 60, 0.26); animation: driftRight 9s ease-in-out infinite alternate; }
-        .cloud-sore-2 { width: 36px; height: 8px; top: 44px; left: 98px; background: rgba(192, 132, 252, 0.26); animation: driftLeft 8.5s ease-in-out infinite alternate; }
 
-        /* --- Night Ornaments --- */
-        .moon-malam {
-            position: absolute;
-            top: 28px;
-            left: 68px;
-            transform: rotate(-18deg);
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            box-shadow: -10px 5px 0 0 #eef2ff, -10px 5px 18px rgba(165, 180, 252, 0.75);
-            animation: floatSlow 7s ease-in-out infinite;
+        .pulse-bar {
+            flex: 1;
+            border-radius: 2px;
+            background: linear-gradient(180deg, var(--accent, #38bdf8), var(--accent-soft, rgba(56, 189, 248, 0.2)));
+            animation: eqBounce 1.4s ease-in-out infinite;
+            transform-origin: bottom;
         }
-        .star {
-            position: absolute;
-            width: 2.5px;
-            height: 2.5px;
-            background: #ffffff;
-            box-shadow: 0 0 8px #c7d2fe;
-            animation: twinkle 2.8s ease-in-out infinite alternate;
-        }
-        .star-1 { top: 20px; left: 24px; animation-delay: 0.2s; }
-        .star-2 { top: 52px; left: 18px; animation-delay: 1.1s; }
-        .star-3 { top: 24px; left: 118px; animation-delay: 0.7s; }
-        .star-4 { top: 56px; left: 126px; animation-delay: 1.6s; }
-        .star-5 { top: 78px; left: 46px; animation-delay: 0.4s; }
-        .star-6 { top: 82px; left: 96px; animation-delay: 1.9s; }
 
-        @keyframes sunriseRise {
-            0% { transform: translateY(4px); }
-            100% { transform: translateY(-3px); }
+        .pulse-bar:nth-child(1) { height: 35%; animation-delay: 0.0s; }
+        .pulse-bar:nth-child(2) { height: 70%; animation-delay: 0.18s; }
+        .pulse-bar:nth-child(3) { height: 48%; animation-delay: 0.34s; }
+        .pulse-bar:nth-child(4) { height: 92%; animation-delay: 0.12s; }
+        .pulse-bar:nth-child(5) { height: 60%; animation-delay: 0.28s; }
+        .pulse-bar:nth-child(6) { height: 80%; animation-delay: 0.42s; }
+        .pulse-bar:nth-child(7) { height: 42%; animation-delay: 0.22s; }
+        .pulse-bar:nth-child(8) { height: 66%; animation-delay: 0.38s; }
+
+        @keyframes eqBounce {
+            0%, 100% { transform: scaleY(0.45); opacity: 0.65; }
+            50% { transform: scaleY(1); opacity: 1; }
         }
-        @keyframes sunrisePulse {
-            0% { opacity: 0.65; }
-            100% { opacity: 1; }
-        }
-        @keyframes floatSlow {
-            0%, 100% { transform: rotate(-18deg) translateY(0px); }
-            50% { transform: rotate(-18deg) translateY(-4px); }
-        }
-        @keyframes spinSlow {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-        }
-        @keyframes driftRight {
-            from { transform: translateX(-4px); }
-            to { transform: translateX(6px); }
-        }
-        @keyframes driftLeft {
-            from { transform: translateX(4px); }
-            to { transform: translateX(-6px); }
-        }
-        @keyframes twinkle {
-            0% { opacity: 0.3; transform: scale(0.85); }
-            100% { opacity: 1; transform: scale(1.3); }
+
+        @keyframes beaconBlink {
+            0%, 100% { opacity: 0.35; transform: scale(0.85); }
+            50% { opacity: 1; transform: scale(1.2); }
         }
 
         /* =====================================================
@@ -477,7 +395,7 @@
         }
 
         .status-title {
-            font-size: clamp(3.4rem, 6.2vw, 6.4rem);
+            font-size: clamp(3.2rem, 5.6vw, 6rem);
             line-height: 0.98;
             font-weight: 900;
             letter-spacing: 4px;
@@ -488,41 +406,22 @@
         }
 
         .status-subtitle {
-            font-size: clamp(1rem, 1.5vw, 1.35rem);
+            font-size: clamp(0.98rem, 1.35vw, 1.25rem);
             font-weight: 500;
             opacity: 0.84;
-            max-width: 760px;
+            max-width: 680px;
             line-height: 1.5;
             position: relative;
             z-index: 5;
         }
 
         /* =====================================================
-           RIGHT METRIC STACK
+           SIDE METRIC CARDS
         ===================================================== */
-        .bottom-panel {
-            display: grid;
-            grid-template-rows: 1fr 1fr;
-            gap: 20px;
-            position: relative;
-            z-index: 10;
-        }
-
-        .info-box {
-            padding: 30px 32px;
-            border-radius: 10px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.11);
-        }
-
         .db-info-group {
             display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
+            flex-direction: column;
+            gap: 6px;
             padding-bottom: 14px;
             border-bottom: 1px solid rgba(255, 255, 255, 0.08);
         }
@@ -531,46 +430,54 @@
             display: inline-flex;
             align-items: center;
             gap: 9px;
-            font-size: 0.95rem;
+            font-size: 0.88rem;
             font-weight: 800;
-            letter-spacing: 1.2px;
+            letter-spacing: 1.1px;
         }
 
         .db-subtext {
-            font-size: 0.85rem;
+            font-size: 0.8rem;
             font-weight: 600;
-            color: rgba(255, 255, 255, 0.6);
+            color: rgba(255, 255, 255, 0.58);
         }
 
         .db-value-container {
             display: flex;
             align-items: baseline;
-            justify-content: flex-end;
-            gap: 10px;
-            padding-top: 18px;
+            justify-content: center;
+            gap: 8px;
+            padding: 18px 0;
         }
 
         .db-value {
-            font-size: clamp(3.6rem, 5vw, 5.2rem);
+            font-size: clamp(3rem, 4vw, 4.3rem);
             line-height: 1;
             font-weight: 900;
             font-variant-numeric: tabular-nums;
         }
 
         .db-unit {
-            font-size: 1.35rem;
+            font-size: 1.15rem;
             font-weight: 700;
             opacity: 0.72;
         }
 
         .activity-value {
-            font-size: clamp(2.4rem, 3.6vw, 3.5rem);
+            font-size: clamp(2rem, 2.8vw, 3rem);
             line-height: 1;
             font-weight: 900;
             letter-spacing: 2px;
             text-transform: uppercase;
             color: #94a3b8;
             transition: color 0.35s ease;
+        }
+
+        .side-foot {
+            font-size: 0.76rem;
+            color: rgba(255, 255, 255, 0.48);
+            text-align: center;
+            padding-top: 12px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
         }
 
         .activity-low { color: #34d399; }
@@ -666,7 +573,6 @@
             margin-bottom: 8px;
         }
 
-        /* Bounded Direct-Type Time Box + Separate Scroll Picker Box */
         .time-row {
             display: flex;
             align-items: stretch;
@@ -938,28 +844,27 @@
         .warning-reference { font-size: clamp(0.95rem, 1.4vw, 1.25rem); line-height: 1.5; font-weight: 600; color: #ffffff; }
         .warning-limit { font-size: clamp(0.9rem, 1.3vw, 1.15rem); margin-top: 4px; color: #ffffff; opacity: 0.92; }
 
-        .berisik-mode .info-box { background: rgba(0, 0, 0, 0.16); border: 1px solid rgba(255, 255, 255, 0.22); }
-        .berisik-mode .db-subtext { color: rgba(255, 255, 255, 0.78); }
+        .berisik-mode .side-box { background: rgba(0, 0, 0, 0.16); border: 1px solid rgba(255, 255, 255, 0.22); }
+        .berisik-mode .db-subtext, .berisik-mode .side-foot { color: rgba(255, 255, 255, 0.78); }
 
         /* =====================================================
            RESPONSIVE
         ===================================================== */
-        @media (max-width: 980px) {
+        @media (max-width: 1024px) {
             #dashboardView {
-                grid-template-columns: 1fr;
-            }
-            .bottom-panel {
-                grid-template-rows: auto;
                 grid-template-columns: 1fr 1fr;
+            }
+            .status-container {
+                grid-column: 1 / -1;
+                order: -1;
+                min-height: 360px;
             }
         }
 
         @media (max-width: 760px) {
             .dashboard-wrapper { padding: 12px; }
             .card { min-height: calc(100vh - 24px); border-radius: 10px; }
-            .card-header {
-                grid-template-columns: 1fr auto;
-            }
+            .card-header { grid-template-columns: 1fr auto; }
             .header-center-clock {
                 grid-column: 1 / -1;
                 order: 3;
@@ -972,17 +877,12 @@
             .logo-group { padding: 10px 16px; gap: 10px; }
             .brand-logo { height: 42px; }
             .gear-btn { width: 38px; height: 38px; }
-            #dashboardView { padding: 14px; gap: 14px; }
-            .sky-dome { width: 132px; height: 88px; top: 12px; left: 12px; border-radius: 8px 8px 88px 8px; }
-            .sun-siang { width: 28px; height: 28px; top: 18px; left: 44px; }
-            .rays-siang { width: 46px; height: 46px; top: 9px; left: 35px; }
-            .sun-sore { width: 34px; height: 34px; bottom: 14px; left: 46px; }
-            .moon-malam { width: 26px; height: 26px; top: 20px; left: 52px; }
-            .status-container { padding: 110px 20px 28px; }
+            #dashboardView { grid-template-columns: 1fr; padding: 14px; gap: 14px; }
+            .pulse-ornament { width: 124px; height: 64px; top: 12px; left: 12px; }
+            .status-container { padding: 96px 20px 28px; min-height: 290px; }
             .icon-wrapper { width: 88px; height: 88px; margin-bottom: 20px; }
             .status-title { font-size: 3.1rem; letter-spacing: 3px; }
-            .bottom-panel { grid-template-columns: 1fr; gap: 14px; }
-            .info-box { padding: 20px; }
+            .side-box { padding: 20px; }
             .db-value { font-size: 3rem; }
             .activity-value { font-size: 2.1rem; }
             #settingsView { padding: 14px; }
@@ -997,11 +897,8 @@
     <div class="dashboard-wrapper">
         <div class="card menunggu-theme" id="mainCard">
 
-            <!-- =================================================
-                 TOP COMMAND BAR
-            ================================================== -->
+            <!-- TOP COMMAND BAR -->
             <div class="card-header">
-                <!-- LEFT: STATUS & SCHEDULE -->
                 <div class="header-left">
                     <div class="brand-badge">
                         <div class="status-dot" id="statusDot"></div>
@@ -1010,12 +907,10 @@
                     <div id="scheduleBadge" class="schedule-pill">Alert: Active</div>
                 </div>
 
-                <!-- CENTER: DIGITAL CLOCK -->
                 <div class="header-center-clock">
                     <div id="digitalClock" class="header-clock">00:00:00</div>
                 </div>
 
-                <!-- RIGHT: GEAR BUTTON & UNNES LOGO -->
                 <div class="logo-group">
                     <button type="button" class="gear-btn" id="toggleMenuBtn" onclick="toggleMenuView()" title="Settings" aria-label="Settings">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1027,47 +922,40 @@
                 </div>
             </div>
 
-            <!-- =================================================
-                 VIEW 1: BENTO DASHBOARD MONITORING
-            ================================================== -->
+            <!-- VIEW 1: INTENSITAS | WAITING | AKTIVITAS -->
             <div id="dashboardView">
-                <!-- LEFT PRIMARY STATUS TILE -->
+                <!-- KIRI: SOUND INTENSITY -->
+                <div class="side-box">
+                    <div class="db-info-group">
+                        <span class="box-label">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg>
+                            SOUND INTENSITY
+                        </span>
+                        <span class="db-subtext" id="dbThresholdLabel">Threshold: 55 dB</span>
+                    </div>
+                    <div class="db-value-container">
+                        <span class="db-value" id="dbValue">0.0</span>
+                        <span class="db-unit">dB</span>
+                    </div>
+                    <div class="side-foot">Acoustic level</div>
+                </div>
+
+                <!-- TENGAH: STATUS UTAMA -->
                 <div class="status-container" id="statusContainer">
-                    <!-- SKY DOME ORNAMENT (TOP-LEFT) -->
-                    <div class="sky-dome" aria-hidden="true">
-                        <!-- Morning Sunrise (05:01 - 10:00) -->
-                        <div class="sky-scene scene-pagi">
-                            <div class="sunrise-rays"></div>
-                            <div class="sunrise-orb"></div>
-                            <div class="sunrise-horizon"></div>
-                            <div class="sunrise-glow"></div>
+                    <div class="pulse-ornament" aria-hidden="true">
+                        <div class="pulse-meta">
+                            <span id="periodLabel">NIGHT</span>
+                            <span class="pulse-beacon"></span>
                         </div>
-
-                        <!-- Afternoon (10:01 - 15:00) -->
-                        <div class="sky-scene scene-siang">
-                            <div class="rays-siang"></div>
-                            <div class="sun-siang"></div>
-                            <div class="cloud-mini cloud-siang-1"></div>
-                            <div class="cloud-mini cloud-siang-2"></div>
-                        </div>
-
-                        <!-- Evening (15:01 - 20:00) -->
-                        <div class="sky-scene scene-sore">
-                            <div class="sun-sore"></div>
-                            <div class="horizon-sore"></div>
-                            <div class="cloud-mini cloud-sore-1"></div>
-                            <div class="cloud-mini cloud-sore-2"></div>
-                        </div>
-
-                        <!-- Night (20:01 - 05:00) -->
-                        <div class="sky-scene scene-malam">
-                            <div class="moon-malam"></div>
-                            <div class="star star-1"></div>
-                            <div class="star star-2"></div>
-                            <div class="star star-3"></div>
-                            <div class="star star-4"></div>
-                            <div class="star star-5"></div>
-                            <div class="star star-6"></div>
+                        <div class="pulse-bars">
+                            <span class="pulse-bar"></span>
+                            <span class="pulse-bar"></span>
+                            <span class="pulse-bar"></span>
+                            <span class="pulse-bar"></span>
+                            <span class="pulse-bar"></span>
+                            <span class="pulse-bar"></span>
+                            <span class="pulse-bar"></span>
+                            <span class="pulse-bar"></span>
                         </div>
                     </div>
 
@@ -1079,42 +967,23 @@
                     </div>
                 </div>
 
-                <!-- RIGHT METRIC CARDS -->
-                <div class="bottom-panel">
-                    <!-- SOUND INTENSITY -->
-                    <div class="info-box">
-                        <div class="db-info-group">
-                            <span class="box-label">
-                                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg>
-                                SOUND INTENSITY
-                            </span>
-                            <span class="db-subtext" id="dbThresholdLabel">Threshold: 55 dB</span>
-                        </div>
-                        <div class="db-value-container">
-                            <span class="db-value" id="dbValue">0.0</span>
-                            <span class="db-unit">dB</span>
-                        </div>
+                <!-- KANAN: ROOM ACTIVITY -->
+                <div class="side-box">
+                    <div class="db-info-group">
+                        <span class="box-label">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                            ROOM ACTIVITY
+                        </span>
+                        <span class="db-subtext">PIR motion sensor level</span>
                     </div>
-
-                    <!-- ROOM ACTIVITY -->
-                    <div class="info-box">
-                        <div class="db-info-group">
-                            <span class="box-label">
-                                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
-                                ROOM ACTIVITY
-                            </span>
-                            <span class="db-subtext">PIR motion sensor level</span>
-                        </div>
-                        <div class="db-value-container">
-                            <span class="activity-value" id="activityValue">-</span>
-                        </div>
+                    <div class="db-value-container">
+                        <span class="activity-value" id="activityValue">-</span>
                     </div>
+                    <div class="side-foot">Occupancy state</div>
                 </div>
             </div>
 
-            <!-- =================================================
-                 VIEW 2: SIMPLE SETTINGS MENU
-            ================================================== -->
+            <!-- VIEW 2: SETTINGS MENU -->
             <div id="settingsView">
                 <div class="settings-panel">
                     <h2 class="settings-heading">Settings</h2>
@@ -1128,7 +997,6 @@
                     </label>
 
                     <div class="fields-grid">
-                        <!-- START TIME -->
                         <div>
                             <label class="field-label" for="startHour">Start Time (WIB)</label>
                             <div class="time-row">
@@ -1157,7 +1025,6 @@
                             </div>
                         </div>
 
-                        <!-- END TIME -->
                         <div>
                             <label class="field-label" for="endHour">End Time (WIB)</label>
                             <div class="time-row">
@@ -1203,15 +1070,11 @@
 
         </div>
 
-        <!-- FOOTER -->
         <div class="footer-info">
             NOISE GUARD SYSTEM &bull; REAL-TIME MONITORING
         </div>
     </div>
 
-    <!-- =====================================================
-         JAVASCRIPT
-    ====================================================== -->
     <script>
         const POLLING_INTERVAL = 500;
         const CONNECT_DELAY = 2000;
@@ -1238,6 +1101,7 @@
         const dashboardView = document.getElementById("dashboardView");
         const settingsView = document.getElementById("settingsView");
         const toggleMenuBtn = document.getElementById("toggleMenuBtn");
+        const periodLabel = document.getElementById("periodLabel");
 
         const statusIcon = document.getElementById("statusIcon");
         const statusText = document.getElementById("statusText");
@@ -1250,9 +1114,6 @@
         const activityValue = document.getElementById("activityValue");
         const warningMessage = document.getElementById("warningMessage");
 
-        // =====================================================
-        // BOUNDED TIME INPUTS (HH: 00-23, MM: 00-59) + SCROLL WHEEL
-        // =====================================================
         function clampSegment(rawVal, maxVal, fallback) {
             const num = parseInt(String(rawVal ?? "").replace(/[^\d-]/g, ""), 10);
             if (!Number.isFinite(num)) return fallback;
@@ -1271,40 +1132,25 @@
                 btn.classList.toggle("selected", isMatch);
                 if (isMatch) selectedBtn = btn;
             });
-            if (selectedBtn) {
-                selectedBtn.scrollIntoView({ block: "nearest" });
-            }
+            if (selectedBtn) selectedBtn.scrollIntoView({ block: "nearest" });
         }
 
         function bindBoundedTimeField(id, maxVal, fallback, wheelId) {
             const el = document.getElementById(id);
-
-            el.addEventListener("focus", () => {
-                el.select();
-            });
-
+            el.addEventListener("focus", () => el.select());
             el.addEventListener("input", () => {
                 if (el.value === "" || el.value === "-") return;
                 const num = parseInt(el.value, 10);
-                if (!Number.isFinite(num)) {
-                    el.value = "";
-                    return;
-                }
-                if (num > maxVal) {
-                    el.value = String(maxVal).padStart(2, "0");
-                } else if (num < 0) {
-                    el.value = "00";
-                }
+                if (!Number.isFinite(num)) { el.value = ""; return; }
+                if (num > maxVal) el.value = String(maxVal).padStart(2, "0");
+                else if (num < 0) el.value = "00";
                 syncWheelSelection(wheelId, String(clampSegment(el.value, maxVal, fallback)).padStart(2, "0"));
             });
-
             el.addEventListener("blur", () => {
-                const clamped = clampSegment(el.value, maxVal, fallback);
-                const padded = String(clamped).padStart(2, "0");
+                const padded = String(clampSegment(el.value, maxVal, fallback)).padStart(2, "0");
                 el.value = padded;
                 syncWheelSelection(wheelId, padded);
             });
-
             el.addEventListener("wheel", (e) => {
                 e.preventDefault();
                 const current = clampSegment(el.value, maxVal, fallback);
@@ -1357,19 +1203,15 @@
         }
 
         document.addEventListener("click", (e) => {
-            if (!e.target.closest(".time-row")) {
-                closeAllScrollPickers();
-            }
+            if (!e.target.closest(".time-row")) closeAllScrollPickers();
         });
 
         function setBoundedTimeInputs(hourId, minuteId, timeStr) {
             const [rawH, rawM] = String(timeStr || "08:00").split(":");
             const h = String(clampSegment(rawH, 23, 8)).padStart(2, "0");
             const m = String(clampSegment(rawM, 59, 0)).padStart(2, "0");
-
             document.getElementById(hourId).value = h;
             document.getElementById(minuteId).value = m;
-
             const prefix = hourId.startsWith("start") ? "start" : "end";
             syncWheelSelection(`${prefix}HourWheel`, h);
             syncWheelSelection(`${prefix}MinuteWheel`, m);
@@ -1378,13 +1220,8 @@
         function getFormattedTimeFromInputs(hourId, minuteId, fallbackHour, fallbackMinute) {
             const hEl = document.getElementById(hourId);
             const mEl = document.getElementById(minuteId);
-
-            const h = clampSegment(hEl.value, 23, fallbackHour);
-            const m = clampSegment(mEl.value, 59, fallbackMinute);
-
-            const hPad = String(h).padStart(2, "0");
-            const mPad = String(m).padStart(2, "0");
-
+            const hPad = String(clampSegment(hEl.value, 23, fallbackHour)).padStart(2, "0");
+            const mPad = String(clampSegment(mEl.value, 59, fallbackMinute)).padStart(2, "0");
             hEl.value = hPad;
             mEl.value = mPad;
             return `${hPad}:${mPad}`;
@@ -1400,9 +1237,6 @@
         bindBoundedTimeField("endHour", 23, 12, "endHourWheel");
         bindBoundedTimeField("endMinute", 59, 0, "endMinuteWheel");
 
-        // =====================================================
-        // VIEW NAVIGATION (DASHBOARD <-> SETTINGS)
-        // =====================================================
         function showSettingsView() {
             isSettingsOpen = true;
             body.classList.add("settings-open");
@@ -1423,40 +1257,35 @@
         }
 
         function toggleMenuView() {
-            if (isSettingsOpen) {
-                showDashboardView();
-            } else {
-                showSettingsView();
-            }
+            if (isSettingsOpen) showDashboardView();
+            else showSettingsView();
         }
 
-        // =====================================================
-        // TIME-OF-DAY THEME SYNC (FOLLOWING #digitalClock)
-        // =====================================================
         function syncSkyWithWebClock() {
             const clockElement = document.getElementById("digitalClock");
             if (!clockElement) return;
-
             const parts = clockElement.innerText.trim().split(":");
             if (parts.length < 2) return;
-
             const hours = parseInt(parts[0], 10);
             const minutes = parseInt(parts[1], 10);
             if (isNaN(hours) || isNaN(minutes)) return;
 
             const totalMinutes = hours * 60 + minutes;
             let periodClass = "time-malam";
+            let label = "NIGHT";
 
             if (totalMinutes >= 301 && totalMinutes <= 600) {
                 periodClass = "time-pagi";
+                label = "MORNING";
             } else if (totalMinutes >= 601 && totalMinutes <= 900) {
                 periodClass = "time-siang";
+                label = "DAY";
             } else if (totalMinutes >= 901 && totalMinutes <= 1200) {
                 periodClass = "time-sore";
-            } else {
-                periodClass = "time-malam";
+                label = "EVENING";
             }
 
+            if (periodLabel) periodLabel.innerText = label;
             if (!body.classList.contains(periodClass)) {
                 body.classList.remove("time-pagi", "time-siang", "time-sore", "time-malam");
                 body.classList.add(periodClass);
@@ -1468,30 +1297,21 @@
             body.classList.add(modeClass);
         }
 
-        // =====================================================
-        // DIGITAL CLOCK
-        // =====================================================
         function updateClock() {
             const clockElement = document.getElementById("digitalClock");
             if (!clockElement) return;
-
             const now = new Date();
             const hours = String(now.getHours()).padStart(2, '0');
             const minutes = String(now.getMinutes()).padStart(2, '0');
             const seconds = String(now.getSeconds()).padStart(2, '0');
-
             clockElement.innerText = `${hours}:${minutes}:${seconds}`;
             syncSkyWithWebClock();
         }
         setInterval(updateClock, 1000);
         updateClock();
 
-        // =====================================================
-        // SETTINGS API
-        // =====================================================
         function updateScheduleIndicator(muteAlert) {
             if (!scheduleBadge) return;
-
             if (muteAlert === true) {
                 scheduleBadge.className = "schedule-pill is-muted";
                 scheduleBadge.innerText = `Visiting Hours (${currentSettings.startTime} - ${currentSettings.endTime}): Muted`;
@@ -1511,13 +1331,11 @@
                 if (data.success && data.settings) {
                     currentSettings = data.settings;
                     currentThreshold = Number(data.settings.dbThreshold) || 55;
-
                     document.getElementById("quietModeEnabled").checked = data.settings.quietModeEnabled === true;
                     setBoundedTimeInputs("startHour", "startMinute", data.settings.startTime || "08:00");
                     setBoundedTimeInputs("endHour", "endMinute", data.settings.endTime || "12:00");
                     document.getElementById("dbThreshold").value = currentThreshold;
                     dbThresholdLabel.innerText = `Threshold: ${currentThreshold} dB`;
-
                     updateScheduleIndicator(data.muteAlert);
                 }
             } catch (err) {
@@ -1528,7 +1346,6 @@
         async function saveSettings() {
             const btn = document.getElementById("saveSettingsBtn");
             const feedback = document.getElementById("saveFeedback");
-
             const payload = {
                 quietModeEnabled: document.getElementById("quietModeEnabled").checked,
                 startTime: getFormattedTimeFromInputs("startHour", "startMinute", 8, 0),
@@ -1548,13 +1365,11 @@
                     body: JSON.stringify(payload)
                 });
                 const data = await res.json();
-
                 if (data.success && data.settings) {
                     currentSettings = data.settings;
                     currentThreshold = Number(data.settings.dbThreshold) || 55;
                     dbThresholdLabel.innerText = `Threshold: ${currentThreshold} dB`;
                     updateScheduleIndicator(data.muteAlert);
-
                     feedback.style.color = "#34d399";
                     feedback.innerText = "Settings saved!";
                     setTimeout(() => showDashboardView(), 600);
@@ -1571,22 +1386,15 @@
             }
         }
 
-        // =====================================================
-        // ROOM ACTIVITY TRANSLATION & STATE
-        // =====================================================
         function updateActivityState(data) {
             if (!activityValue) return;
-
             const rawActivity = data.aktivitas ?? data.activity;
-
             if (!rawActivity) {
                 activityValue.innerText = "-";
                 activityValue.className = "activity-value";
                 return;
             }
-
             const level = String(rawActivity).trim().toUpperCase();
-
             if (level === "RENDAH" || level === "LOW") {
                 activityValue.innerText = "LOW";
                 activityValue.className = "activity-value activity-low";
@@ -1634,7 +1442,6 @@
             statusSub.innerText = data.muteAlert
                 ? "Noise Level Controlled • Alert Muted (Visiting Hours)"
                 : "Noise Level Normal & Controlled";
-
             const db = Number(data.db);
             dbValue.innerText = Number.isFinite(db) ? db.toFixed(1) : "0.0";
             updateActivityState(data);
@@ -1655,7 +1462,6 @@
                 <div class="warning-reference">Based on KEP-48/MENLH/11/1996</div>
                 <div class="warning-limit">Maximum permissible noise level for hospitals is ${currentThreshold} dB.</div>
             `;
-
             const db = Number(data.db);
             dbValue.innerText = Number.isFinite(db) ? db.toFixed(1) : "0.0";
             updateActivityState(data);
@@ -1664,9 +1470,7 @@
         async function fetchESP32Data() {
             try {
                 const response = await fetch("/api/sensor?t=" + Date.now(), { cache: "no-store" });
-                if (!response.ok) {
-                    throw new Error(`HTTP ${response.status}`);
-                }
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
                 const data = await response.json();
 
                 if (typeof data.dbThreshold === "number") {
@@ -1691,21 +1495,15 @@
                     return;
                 }
 
-                const connectedTime = Date.now() - espOnlineSince;
-                if (connectedTime < CONNECT_DELAY) {
+                if (Date.now() - espOnlineSince < CONNECT_DELAY) {
                     showWaitingStatus();
                     return;
                 }
 
                 espConnected = true;
-
                 const isOverThreshold = Number(data.db) > currentThreshold || data.warning === true;
-
-                if (isOverThreshold) {
-                    showDangerStatus(data);
-                } else {
-                    showSafeStatus(data);
-                }
+                if (isOverThreshold) showDangerStatus(data);
+                else showSafeStatus(data);
             } catch (error) {
                 console.error("[SERVER ERROR]", error);
                 espOnlineSince = null;
